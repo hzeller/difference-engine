@@ -4,10 +4,10 @@ let
   #  used_stdenv = pkgs.clangStdenv;
   xls = pkgs.stdenv.mkDerivation rec {
     name = "xls";
-    version = "v0.0.0-10641-g567352b5a";
+    version = "v0.0.0-10737-g66fd44fc0";
     src = pkgs.fetchurl {
       url = "https://github.com/google/xls/releases/download/${version}/xls-${version}-linux-x64.tar.gz";
-      hash = "sha256-GBU5lSMMHQLNccBL4wYG52v7jl6lMrC4pMMXSHhvhtQ=";
+      hash = "sha256-O1b7k2uo3JQlFvpkD6UgddQ2xidZ45ieCKUbWvE0oIM=";
     };
     nativeBuildInputs = [ pkgs.makeWrapper ];
     installPhase = ''

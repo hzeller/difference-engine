@@ -1,4 +1,3 @@
-
 TOP=top
 DELAY_MODEL=sky130
 PIPELINE_STAGES=1
@@ -10,7 +9,6 @@ XLS_OPT          ?= xls-opt
 XLS_CODEGEN      ?= xls-codegen
 
 DSLX_OPTIONS=--dslx_stdlib_path=$(DSLX_STDLIB_PATH)
-#DSLX_OPTIONS+=--compare=jit
 
 iterative_polynomial_sampler.test:
 
@@ -26,7 +24,7 @@ test: iterative_polynomial_sampler.test
 	$(XLS_CODEGEN) --delay_model=$(DELAY_MODEL) --pipeline_stages=$(PIPELINE_STAGES) --use_system_verilog --output_verilog_path=$@  $^
 
 %.test: %.x
-	$(XLS_INTERPRETER) $(DSLX_OPTIONS) --alsologtostderr $^
+	$(XLS_INTERPRETER) $(DSLX_OPTIONS) --compare=jit --alsologtostderr $^
 
 # Keep intermediate results for inspection.
 .PRECIOUS: %.ir %.opt.ir

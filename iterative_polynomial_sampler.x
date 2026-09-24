@@ -21,7 +21,7 @@ struct IterationRequest<T: type, DEGREE: u32> {
 
 impl IterationRequest<T, DEGREE> {
     fn default() -> Self {
-        IterationRequest<T, DEGREE> { ..zero!<IterationRequest<T, DEGREE>>() }
+        Self { ..zero!<Self>() }
     }
 }
 
