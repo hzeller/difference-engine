@@ -7,6 +7,7 @@ import std;
 
 // Registers to represent a polynomial to be calculated. It has one more elment
 // than the Polynomials degree.
+#[derive(Default)]
 struct PolynomialRegisters<T: type, DEGREE: u32> {
     reg: T[DEGREE + 1],
 }
@@ -14,15 +15,10 @@ struct PolynomialRegisters<T: type, DEGREE: u32> {
 // An iteration request for a proc is the newly initialized registers
 // and the number of samples we want the proc to emit.
 // The iteration request also represents our state.
+#[derive(Default)]
 struct IterationRequest<T: type, DEGREE: u32> {
     registers: PolynomialRegisters<T, DEGREE>,
     count: u32,
-}
-
-impl IterationRequest<T, DEGREE> {
-    fn default() -> Self {
-        Self { ..zero!<Self>() }
-    }
 }
 
 // Iterative sampler of a polynomial with DEGREE.
