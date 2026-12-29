@@ -39,6 +39,38 @@ script-like self-compile (thanks [Gemini](https://gemini.google.com)):
 ./iterative-polynomial-sampler.rs > poly.data && ./plot-poly.gp
 ```
 
+## Implementation in Common Lisp
+
+A CLOS implementation (`defclass` / `defgeneric`) in `iterative-polynomial-sampler.lisp`
+that runs as a standalone script via `sbcl` and produces the same `gnuplot`-compatible
+output:
+
+```
+./iterative-polynomial-sampler.lisp > poly.data && ./plot-poly.gp
+```
+
+The sampler separates the register representation from the difference-engine logic
+using a small CLOS numeric protocol (`from-hires`, `register-add`, `to-hires`), so you
+can experiment with different high-resolution and register types by changing
+`*hires-type*` and `*register-type*` near the top of `iterative-polynomial-sampler.lisp`:
+
+- **Hi-res types (`*hires-type*`)**: `'double-float`, `'rational` (exact arbitrary-precision), `'single-float`
+- **Register types (`*register-type*`)**:
+  - `'single-float` (32-bit IEEE 754, default)
+  - `'double-float` (64-bit IEEE 754)
+  - `'rational` (exact rationals, zero drift)
+  - `'(:fixed-point :fraction-bits 32 :total-bits 64)` (Q32.32 signed 64-bit fixed-point; `:total-bits nil` uses unbounded integers)
+  - `'(:fixed-point :fraction-bits 16 :total-bits 32)` (Q16.16 signed 32-bit fixed-point)
+
+You can also load the file in a Common Lisp REPL (or pass `--eval` to `sbcl`) to compare
+configurations without editing the file:
+
+```lisp
+(load "iterative-polynomial-sampler.lisp")
+(difference-engine:main :hires-type 'rational
+                        :register-type '(:fixed-point :fraction-bits 32 :total-bits 64))
+```
+
 ## Implementation in XLS
 
 There is an implementation as a XLS proc in `iterative_polynomial_sampler.x`
