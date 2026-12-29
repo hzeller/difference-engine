@@ -41,9 +41,22 @@ script-like self-compile (thanks [Gemini](https://gemini.google.com)):
 
 ## Implementation in Common Lisp
 
-A CLOS implementation (`defclass` / `defgeneric`) in `iterative-polynomial-sampler.lisp`
-that runs as a standalone script via `sbcl` and produces the same `gnuplot`-compatible
-output:
+There are two standalone Common Lisp implementations (run via `sbcl`), both
+producing the same `gnuplot`-compatible output.
+
+### Minimal (`defstruct` + plain functions)
+
+A straightforward, minimal implementation without CLOS in
+`iterative-polynomial-sampler-0.lisp`, supporting Common Lisp's built-in numeric
+types (`'double-float`, `'single-float`, and exact `'rational`):
+
+```
+./iterative-polynomial-sampler-0.lisp > poly.data && ./plot-poly.gp
+```
+
+### Extensible CLOS version (with fixed-point support)
+
+A CLOS implementation (`defclass` / `defgeneric`) in `iterative-polynomial-sampler.lisp`:
 
 ```
 ./iterative-polynomial-sampler.lisp > poly.data && ./plot-poly.gp
