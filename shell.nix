@@ -37,6 +37,7 @@ used_stdenv.mkDerivation {
       gnuplot
       rustc
       xls
+      sbcl
 
       llvmPackages_21.clang-tools  # clangd
     ];
