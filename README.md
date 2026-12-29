@@ -50,9 +50,10 @@ output:
 ```
 
 The sampler separates the register representation from the difference-engine logic
-using a small CLOS numeric protocol (`from-hires`, `register-add`, `to-hires`), so you
-can experiment with different high-resolution and register types by changing
-`*hires-type*` and `*register-type*` near the top of `iterative-polynomial-sampler.lisp`:
+using a small CLOS numeric protocol (`from-hires`, `register-add`, `to-hires`), with
+the fixed-point implementation kept in `fixed-point.lisp`. You can experiment with
+different high-resolution and register types by changing `*hires-type*` and
+`*register-type*` near the top of `iterative-polynomial-sampler.lisp`:
 
 - **Hi-res types (`*hires-type*`)**: `'double-float`, `'rational` (exact arbitrary-precision), `'single-float`
 - **Register types (`*register-type*`)**:
